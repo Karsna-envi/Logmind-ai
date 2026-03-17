@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: logmind-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logmind
+  template:
+    metadata:
+      labels:
+        app: logmind
+    spec:
+      containers:
+        - name: logmind-container
+          image: logmind-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
